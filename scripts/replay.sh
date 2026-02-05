@@ -106,6 +106,7 @@ echo "Tests        : ${TEST_FILE:-all recordings}"
 echo
 
 docker run --rm \
+  --network host \
   --user "${USER_ID}:${GROUP_ID}" \
   -e HOME=/tmp \
   -v "${WORK_DIR}:/work" \
