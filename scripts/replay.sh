@@ -38,6 +38,10 @@ repo_root() {
 
 require_cmd docker
 
+# Run containers as the current host user to avoid root-owned files in bind mounts.
+USER_ID="$(id -u)"
+GROUP_ID="$(id -g)"
+
 ROOT="$(repo_root)"
 REC_DIR="${ROOT}/${RECORDINGS_DIR}"
 
@@ -46,7 +50,12 @@ REC_DIR="${ROOT}/${RECORDINGS_DIR}"
 # Build ephemeral workspace
 WORK_DIR="${REC_DIR}/.replay-work"
 
-rm -rf "${WORK_DIR}"
+# Robust cleanup: handle possible permission issues from previous runs.
+if [[ -e "${WORK_DIR}" ]]; then
+  chmod -R u+rwX "${WORK_DIR}" 2>/dev/null || true
+  rm -rf "${WORK_DIR}" 2>/dev/null || true
+fi
+
 mkdir -p "${WORK_DIR}/tests"
 
 cleanup() {
@@ -97,6 +106,8 @@ echo "Tests        : ${TEST_FILE:-all recordings}"
 echo
 
 docker run --rm \
+  --user "${USER_ID}:${GROUP_ID}" \
+  -e HOME=/tmp \
   -v "${WORK_DIR}:/work" \
   -w /work \
   "${PLAYWRIGHT_IMAGE}" \
