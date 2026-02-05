@@ -37,11 +37,17 @@ Perfect for:
 
 ### 1️⃣ Requirements
 
-* Docker
-* X11 or XWayland (Wayland-only will NOT work)
-* `xhost`
+- Docker
+- X11 or XWayland (Wayland-only will NOT work)
+- `xhost`
 
 On Arch Linux:
+
+```bash
+sudo pacman -S --needed xorg-xhost
+```
+
+---
 
 ## ⚙️ Installation (one-time)
 
@@ -66,6 +72,24 @@ Or with a start URL:
 ```bash
 ./scripts/codegen.sh https://example.com/login
 ```
+
+---
+
+## ▶ Replay recorded tests (headless)
+
+Run all recorded tests:
+
+```bash
+make replay
+```
+
+Run a specific test file:
+
+```bash
+./scripts/replay.sh recordings/login.spec.ts
+```
+
+Replay runs **headless**, without X11, and does **not** require `xhost`.
 
 ---
 

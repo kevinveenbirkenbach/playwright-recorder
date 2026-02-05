@@ -19,3 +19,9 @@ install:
 ## 🎥 Run Playwright Codegen (GUI recording)
 codegen:
 	bash scripts/codegen.sh
+
+.PHONY: replay
+
+## ▶ Replay recorded Playwright tests (headless)
+replay:
+	bash scripts/replay.sh
